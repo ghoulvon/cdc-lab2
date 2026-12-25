@@ -1,6 +1,6 @@
 # Notes
 
-Team: Islam Ardak, Yeva Utemissova
+Team: Ardak Islam, Yeva Utemissova
 
 **How to run my image:** the tag is the full SHA of the last commit on `main`.
 
