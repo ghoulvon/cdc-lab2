@@ -9,6 +9,8 @@ How it works:
 import http.client
 import json
 import os
+import signal
+import sys
 import threading
 import time
 import uuid
@@ -294,6 +296,8 @@ class Server(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
+    # In a container this process is PID 1, and PID 1 ignores SIGTERM unless it has a handler.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     for name in PEERS:
         threading.Thread(target=sender, args=(name,), daemon=True).start()
     Server(("0.0.0.0", 8000), Handler).serve_forever()
